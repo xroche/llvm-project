@@ -54,9 +54,9 @@ static_assert(!std::__is_bit_precise_signed_integer_v<__int128_t>, "");
 #endif
 
 #if TEST_HAS_BITINT
-// _BitInt types are both extended and bit-precise; __int128 above is only extended.
-static_assert(std::__is_extended_signed_integer_v<signed _BitInt(7)>, "");
-static_assert(std::__is_extended_signed_integer_v<signed _BitInt(65)>, "");
+// Standard, extended, and bit-precise signed integer types are disjoint categories (C23 6.2.5p6).
+static_assert(!std::__is_extended_signed_integer_v<signed _BitInt(7)>, "");
+static_assert(!std::__is_extended_signed_integer_v<signed _BitInt(65)>, "");
 static_assert(!std::__is_extended_signed_integer_v<unsigned _BitInt(7)>, "");
 
 static_assert(std::__is_bit_precise_signed_integer_v<signed _BitInt(7)>, "");

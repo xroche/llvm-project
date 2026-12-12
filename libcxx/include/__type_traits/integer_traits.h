@@ -53,19 +53,21 @@ inline const bool __is_standard_signed_integer_v =
     is_same<_Tp, signed char>::value || is_same<_Tp, short>::value || is_same<_Tp, int>::value ||
     is_same<_Tp, long>::value || is_same<_Tp, long long>::value;
 
-template <class _Tp>
-inline const bool __is_extended_signed_integer_v = __is_signed_integer_v<_Tp> && !__is_standard_signed_integer_v<_Tp>;
-
-// Bit-precise integer types ([basic.fundamental]) are _BitInt(N), i.e. extended types other than fixed-width ones.
+// Extended signed integer types are implementation-defined; __int128 is the only one libc++ knows.
 // Guard on the type's existence, not _LIBCPP_HAS_INT128: clang-cl has __int128 with that macro 0.
 #if defined(__SIZEOF_INT128__)
 template <class _Tp>
-inline const bool __is_bit_precise_signed_integer_v =
-    __is_extended_signed_integer_v<_Tp> && !is_same<_Tp, __int128>::value;
+inline const bool __is_extended_signed_integer_v = is_same<_Tp, __int128>::value;
 #else
 template <class _Tp>
-inline const bool __is_bit_precise_signed_integer_v = __is_extended_signed_integer_v<_Tp>;
+inline const bool __is_extended_signed_integer_v = false;
 #endif
+
+// Bit-precise integer types are disjoint from standard and extended ones (C23 6.2.5p6).
+template <class _Tp>
+inline const bool __is_bit_precise_signed_integer_v = __is_signed_integer_v<_Tp> &&
+                                                      !__is_standard_signed_integer_v<_Tp> &&
+                                                      !__is_extended_signed_integer_v<_Tp>;
 
 template <class _Tp>
 inline const bool __is_unsigned_integer_v =
