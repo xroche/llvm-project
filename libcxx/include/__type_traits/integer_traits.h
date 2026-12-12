@@ -65,9 +65,8 @@ inline const bool __is_extended_signed_integer_v = false;
 
 // Bit-precise integer types are disjoint from standard and extended ones (C23 6.2.5p6).
 template <class _Tp>
-inline const bool __is_bit_precise_signed_integer_v = __is_signed_integer_v<_Tp> &&
-                                                      !__is_standard_signed_integer_v<_Tp> &&
-                                                      !__is_extended_signed_integer_v<_Tp>;
+inline const bool __is_bit_precise_signed_integer_v =
+    __is_signed_integer_v<_Tp> && !__is_standard_signed_integer_v<_Tp> && !__is_extended_signed_integer_v<_Tp>;
 
 template <class _Tp>
 inline const bool __is_unsigned_integer_v =
