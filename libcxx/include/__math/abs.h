@@ -64,12 +64,14 @@ template <class = int>
 [[__nodiscard__]] inline __int128_t abs(__int128_t __x) _NOEXCEPT { return __x < 0 ? -__x : __x; }
 #endif
 
-// Extension: signed bit-precise integer types (signed _BitInt(N)) get a same-type abs.
-// Avoids target-dependent types so this declaration still compiles where _BitInt is rejected.
+#if defined(__BITINT_MAXWIDTH__)
+// Extension: signed bit-precise integer types (signed _BitInt(N)) get a same-type abs. Naming no
+// target-dependent type keeps the declaration valid on targets where _BitInt itself is rejected.
 template <class _Tp, __enable_if_t<__is_bit_precise_signed_integer_v<_Tp>, int> = 0>
 [[__nodiscard__]] _LIBCPP_HIDE_FROM_ABI _Tp abs(_Tp __x) _NOEXCEPT {
   return __x < 0 ? -__x : __x;
 }
+#endif
 
 } // namespace __math
 
